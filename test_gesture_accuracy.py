@@ -7,6 +7,7 @@ import numpy as np
 from gesture_accuracy import (
     GESTURES,
     NO_COMMAND,
+    confusion_matrix,
     format_summary,
     make_attempts,
     predicted_label,
@@ -139,6 +140,31 @@ def test_summary_reports_accuracy_and_confusions():
     assert "point_left   no attempts" in summary
     assert "Overall: 3/5 (60%)" in summary
     assert "1 attempts ended with tracking lost, 10/50 captured frames lost" in summary
+
+
+def test_confusion_matrix_counts_every_attempt():
+    rows = [
+        make_row(FIST, FIST),
+        make_row(FIST, OPEN_HAND),
+        make_row(OPEN_HAND, LOST),
+        make_row(POINT_LEFT, NO_COMMAND),
+    ]
+    matrix = confusion_matrix(rows)
+    assert list(matrix) == list(GESTURES)
+    assert matrix[FIST][FIST] == 1
+    assert matrix[FIST][OPEN_HAND] == 1
+    assert matrix[OPEN_HAND][LOST] == 1
+    assert matrix[POINT_LEFT][NO_COMMAND] == 1
+    assert sum(sum(counts.values()) for counts in matrix.values()) == len(rows)
+
+
+def test_summary_includes_confusion_matrix():
+    summary = format_summary([make_row(FIST, FIST), make_row(FIST, OPEN_HAND)])
+    matrix_lines = summary.split("Confusion matrix")[1].splitlines()
+    header = next(line for line in matrix_lines if line.startswith("expected"))
+    assert header.split()[3:] == ["open", "fist", "v", "left", "right", "up", "down", "none", "lost"]
+    fist_row = next(line for line in matrix_lines if line.startswith("fist "))
+    assert fist_row.split() == ["fist", "1", "1", "0", "0", "0", "0", "0", "0", "0"]
 
 
 def test_summary_with_no_attempts():
