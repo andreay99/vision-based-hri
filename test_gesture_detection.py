@@ -7,13 +7,19 @@ import numpy as np
 from gesture_detection import (
     CLOSE_GRIPPER,
     FIST,
+    MOVE_DOWN,
     MOVE_LEFT,
     MOVE_RIGHT,
+    MOVE_UP,
+    OPEN_GRIPPER,
     OPEN_HAND,
+    POINT_DOWN,
     POINT_LEFT,
     POINT_RIGHT,
+    POINT_UP,
     STOP,
     UNKNOWN,
+    V_SIGN,
     CommandFilter,
     classify_gesture,
 )
@@ -66,14 +72,26 @@ def test_point_direction_swaps_in_unmirrored_frame():
     assert classify_gesture(POINTING, make_image(100, 0), mirrored=False) == POINT_LEFT
 
 
-def test_pointing_up_or_at_camera_is_unknown():
-    assert classify_gesture(POINTING, make_image(0, -100)) == UNKNOWN
+def test_point_up_and_down_in_either_frame():
+    # Image y grows downward, so a negative dy points up.
+    for mirrored in (True, False):
+        assert classify_gesture(POINTING, make_image(0, -100), mirrored) == POINT_UP
+        assert classify_gesture(POINTING, make_image(0, 100), mirrored) == POINT_DOWN
+
+
+def test_diagonal_or_at_camera_point_is_unknown():
     assert classify_gesture(POINTING, make_image(0, 0)) == UNKNOWN
     assert classify_gesture(POINTING, make_image(100, -100)) == UNKNOWN
+    assert classify_gesture(POINTING, make_image(-100, 100)) == UNKNOWN
+
+
+def test_v_sign():
+    assert classify_gesture(make_world(extended=("index", "middle")), ANY_IMAGE) == V_SIGN
 
 
 def test_ambiguous_fingers_are_unknown():
-    assert classify_gesture(make_world(extended=("index", "middle")), make_image(100, 0)) == UNKNOWN
+    assert classify_gesture(make_world(extended=("index", "middle", "ring")), ANY_IMAGE) == UNKNOWN
+    assert classify_gesture(make_world(extended=("index",), half_bent=("middle",)), make_image(100, 0)) == UNKNOWN
     assert classify_gesture(make_world(half_bent=FINGERS), ANY_IMAGE) == UNKNOWN
 
 
@@ -94,6 +112,12 @@ def test_single_misdetection_does_not_change_command():
     feed(command_filter, POINT_LEFT, 5)
     assert command_filter.update(FIST) == MOVE_LEFT
     assert command_filter.update(POINT_LEFT) == MOVE_LEFT
+
+
+def test_new_gestures_map_to_commands():
+    assert feed(CommandFilter(), V_SIGN, 5)[-1] == OPEN_GRIPPER
+    assert feed(CommandFilter(), POINT_UP, 5)[-1] == MOVE_UP
+    assert feed(CommandFilter(), POINT_DOWN, 5)[-1] == MOVE_DOWN
 
 
 def test_switching_commands():

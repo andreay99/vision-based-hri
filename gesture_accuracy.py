@@ -30,13 +30,16 @@ from gesture_detection import (
     GESTURE_TO_COMMAND,
     LOST,
     OPEN_HAND,
+    POINT_DOWN,
     POINT_LEFT,
     POINT_RIGHT,
+    POINT_UP,
+    V_SIGN,
     GestureDetector,
     draw_output,
 )
 
-GESTURES = (OPEN_HAND, FIST, POINT_LEFT, POINT_RIGHT)
+GESTURES = (OPEN_HAND, FIST, V_SIGN, POINT_LEFT, POINT_RIGHT, POINT_UP, POINT_DOWN)
 COMMAND_TO_GESTURE = {command: gesture for gesture, command in GESTURE_TO_COMMAND.items() if command}
 NO_COMMAND = "no_command"
 
