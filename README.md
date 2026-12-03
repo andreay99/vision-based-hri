@@ -26,6 +26,9 @@ Press `q` to quit. If the wrong camera opens, for example an iPhone through Cont
 | Fist | `close_gripper` |
 | Point left | `move_left` |
 | Point right | `move_right` |
+| Point up | `move_up` |
+| Point down | `move_down` |
+| V sign (index and middle fingers) | `open_gripper` |
 
 Each frame produces a `command`, `tracking_status` and `timestamp`. The command is `None` when no gesture is active, and `stop` when no hand is visible.
 

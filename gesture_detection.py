@@ -6,6 +6,9 @@ Turns webcam frames into robot commands using MediaPipe hand tracking.
     fist            -> "close_gripper"
     point left      -> "move_left"
     point right     -> "move_right"
+    point up        -> "move_up"
+    point down      -> "move_down"
+    V sign          -> "open_gripper"
 
 In the integrated app, Person 4 owns the webcam and passes each frame in:
 
@@ -36,6 +39,9 @@ OPEN_HAND = "open_hand"
 FIST = "fist"
 POINT_LEFT = "point_left"
 POINT_RIGHT = "point_right"
+POINT_UP = "point_up"
+POINT_DOWN = "point_down"
+V_SIGN = "v_sign"
 UNKNOWN = "unknown"
 
 # Commands
@@ -43,12 +49,18 @@ STOP = "stop"
 CLOSE_GRIPPER = "close_gripper"
 MOVE_LEFT = "move_left"
 MOVE_RIGHT = "move_right"
+MOVE_UP = "move_up"
+MOVE_DOWN = "move_down"
+OPEN_GRIPPER = "open_gripper"
 
 GESTURE_TO_COMMAND = {
     OPEN_HAND: STOP,
     FIST: CLOSE_GRIPPER,
     POINT_LEFT: MOVE_LEFT,
     POINT_RIGHT: MOVE_RIGHT,
+    POINT_UP: MOVE_UP,
+    POINT_DOWN: MOVE_DOWN,
+    V_SIGN: OPEN_GRIPPER,
     UNKNOWN: None,
 }
 
@@ -62,15 +74,18 @@ INDEX_MCP = 5
 # (PIP joint, fingertip) for the index, middle, ring and pinky fingers.
 # The thumb is ignored: it is unreliable and no gesture depends on it.
 INDEX_FINGER = (6, 8)
-OTHER_FINGERS = ((10, 12), (14, 16), (18, 20))
+MIDDLE_FINGER = (10, 12)
+RING_AND_PINKY = ((14, 16), (18, 20))
+FINGERS = (INDEX_FINGER, MIDDLE_FINGER, *RING_AND_PINKY)
 
 # Tuning values. These are starting points to adjust using Week 4 accuracy data.
 # A finger is judged by (wrist-to-tip distance) / (wrist-to-PIP distance).
 # Ratios between the two thresholds count as neither, which gives UNKNOWN.
 EXTENDED_RATIO = 1.2
 CURLED_RATIO = 1.0
-# A point must be this many times more horizontal than vertical (about 34 degrees).
-HORIZONTAL_DOMINANCE = 1.5
+# A point must be this many times more horizontal than vertical, or the other
+# way round, so diagonal points (between about 34 and 56 degrees) are UNKNOWN.
+DIRECTION_DOMINANCE = 1.5
 # Consecutive frames required before a new command takes effect.
 CONFIRM_FRAMES = 5
 # Stopping is the safety command, so it takes effect faster than the others.
@@ -111,19 +126,28 @@ def classify_gesture(world: np.ndarray, image_xy: np.ndarray, mirrored: bool = T
     mirrored: True if the frame was flipped into a selfie view. Left and right
         are always from the user's point of view.
     """
-    index = _finger_ratio(world, INDEX_FINGER)
-    others = [_finger_ratio(world, finger) for finger in OTHER_FINGERS]
+    extended = [_finger_ratio(world, finger) > EXTENDED_RATIO for finger in FINGERS]
+    curled = [_finger_ratio(world, finger) < CURLED_RATIO for finger in FINGERS]
 
-    if index > EXTENDED_RATIO and all(r > EXTENDED_RATIO for r in others):
+    if all(extended):
         return OPEN_HAND
-    if index < CURLED_RATIO and all(r < CURLED_RATIO for r in others):
+    if all(curled):
         return FIST
-    if index > EXTENDED_RATIO and all(r < CURLED_RATIO for r in others):
-        dx, dy = image_xy[INDEX_FINGER[1]] - image_xy[INDEX_MCP]
-        if abs(dx) < HORIZONTAL_DOMINANCE * abs(dy) or dx == 0:
-            return UNKNOWN
+    if extended[:2] == [True, True] and all(curled[2:]):
+        return V_SIGN
+    if extended[0] and all(curled[1:]):
+        return _pointing_direction(image_xy, mirrored)
+    return UNKNOWN
+
+
+def _pointing_direction(image_xy: np.ndarray, mirrored: bool) -> str:
+    dx, dy = image_xy[INDEX_FINGER[1]] - image_xy[INDEX_MCP]
+    if abs(dx) >= DIRECTION_DOMINANCE * abs(dy) and dx != 0:
         points_image_left = dx < 0
         return POINT_LEFT if points_image_left == mirrored else POINT_RIGHT
+    if abs(dy) >= DIRECTION_DOMINANCE * abs(dx) and dy != 0:
+        # Image y grows downward. Mirroring does not affect up and down.
+        return POINT_UP if dy < 0 else POINT_DOWN
     return UNKNOWN
 
 

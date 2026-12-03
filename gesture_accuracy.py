@@ -1,14 +1,14 @@
 """Gesture accuracy test (Person 1, Week 4).
 
 Prompts for each gesture in random order, records what the module detected, and
-reports accuracy per gesture and which gestures get confused. An attempt counts
+reports accuracy per gesture and a confusion matrix. An attempt counts
 as correct if the filtered command at the end of the attempt matches the prompt,
 since that is what the robot would act on.
 
 Run one session per participant, using an ID rather than a name:
 
     python gesture_accuracy.py --participant p1
-    python gesture_accuracy.py --participant p1 --attempts 10 --camera 1
+    python gesture_accuracy.py --participant p1 --attempts 5 --camera 1
 
 Combine the results from every session:
 
@@ -30,15 +30,32 @@ from gesture_detection import (
     GESTURE_TO_COMMAND,
     LOST,
     OPEN_HAND,
+    POINT_DOWN,
     POINT_LEFT,
     POINT_RIGHT,
+    POINT_UP,
+    V_SIGN,
     GestureDetector,
     draw_output,
 )
 
-GESTURES = (OPEN_HAND, FIST, POINT_LEFT, POINT_RIGHT)
+GESTURES = (OPEN_HAND, FIST, V_SIGN, POINT_LEFT, POINT_RIGHT, POINT_UP, POINT_DOWN)
 COMMAND_TO_GESTURE = {command: gesture for gesture, command in GESTURE_TO_COMMAND.items() if command}
 NO_COMMAND = "no_command"
+# Every possible prediction, in confusion matrix column order.
+PREDICTIONS = GESTURES + (NO_COMMAND, LOST)
+# Short column headings so the matrix fits in a terminal.
+SHORT_NAMES = {
+    OPEN_HAND: "open",
+    FIST: "fist",
+    V_SIGN: "v",
+    POINT_LEFT: "left",
+    POINT_RIGHT: "right",
+    POINT_UP: "up",
+    POINT_DOWN: "down",
+    NO_COMMAND: "none",
+    LOST: "lost",
+}
 
 GET_READY_SECONDS = 3.0
 CAPTURE_SECONDS = 1.5
@@ -136,6 +153,24 @@ def read_results(paths) -> list:
     return rows
 
 
+def confusion_matrix(rows) -> dict:
+    """Count attempts by expected gesture (rows) and predicted label (columns)."""
+    matrix = {expected: {predicted: 0 for predicted in PREDICTIONS} for expected in GESTURES}
+    for row in rows:
+        matrix[row["expected"]][row["predicted"]] += 1
+    return matrix
+
+
+def format_matrix(matrix) -> str:
+    """Lay out the confusion matrix as a table, one row per expected gesture."""
+    width = max(len(name) for name in SHORT_NAMES.values()) + 1
+    header = "expected \\ got".ljust(13) + "".join(SHORT_NAMES[p].rjust(width) for p in PREDICTIONS)
+    lines = [header]
+    for expected, counts in matrix.items():
+        lines.append(f"{expected:13}" + "".join(str(counts[p]).rjust(width) for p in PREDICTIONS))
+    return "\n".join(lines)
+
+
 def format_summary(rows) -> str:
     """Build the report: accuracy per gesture, confusions and tracking failures."""
     if not rows:
@@ -164,6 +199,9 @@ def format_summary(rows) -> str:
         f"Overall: {correct}/{len(rows)} ({correct / len(rows):.0%})",
         f"Tracking failures: {lost_attempts} attempts ended with tracking lost, "
         f"{lost_frames}/{frames} captured frames lost",
+        "",
+        "Confusion matrix (none = no command, lost = no hand found):",
+        format_matrix(confusion_matrix(rows)),
     ]
     return "\n".join(lines)
 
@@ -171,7 +209,7 @@ def format_summary(rows) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Measure gesture accuracy.")
     parser.add_argument("--participant", help="participant ID, for example p1")
-    parser.add_argument("--attempts", type=int, default=10, help="attempts per gesture (default: 10)")
+    parser.add_argument("--attempts", type=int, default=5, help="attempts per gesture (default: 5)")
     parser.add_argument("--camera", type=int, default=0, help="camera number to use (default: 0)")
     parser.add_argument("--summarize", nargs="+", metavar="CSV", help="report on saved results instead of testing")
     args = parser.parse_args()
