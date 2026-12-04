@@ -3,7 +3,7 @@
 
 Use a normal webcam to guide a simulated Franka Panda arm. Point to move the tool, close your fist to close its fingers, or guide the tool with your right wrist. The two modes share one work area, robot, speed limit and set of targets. There is no physical robot connection.
 
-**Team integration:** Andrea’s submitted seven-gesture classifier now drives the same Franka Panda and six targets as arm motion. See [the exact controller fields and labels](docs/CONTROLLER.md). Hold **E** or Space to move. Run the original recognizer tests with `python -m pip install pytest` and `python -m pytest -q test_gesture_detection.py test_gesture_accuracy.py`.
+**Team integration:** The seven-gesture classifier now drives the same Franka Panda and six targets as arm motion. See [the exact controller fields and labels](docs/CONTROLLER.md). Hold **E** or Space to move. Run the original recognizer tests with `python -m pip install pytest` and `python -m pytest -q test_gesture_detection.py test_gesture_accuracy.py`.
 
 **Start with the evidence:** open `results/gesture_demo.mp4` for all seven commands and the gripper; `results/handclip_demo.mp4` for a real hand recording; and `results/motion_demo.mp4` for a real person's arm movement. The two recordings come from credited public sources. The third input is a sequence of public photographs. No team webcam recording, volunteer scores or ratings are claimed.
 

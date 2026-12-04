@@ -81,7 +81,7 @@ end()
 
 top(2,'Two ways to reach the same targets','The robot, starting pose, speed limit and success rule are shared.')
 head('Control choices that matter')
-para('Gesture mode checks which fingers are extended and uses the index direction in the displayed image. Andrea’s filter requires five matching frames, or two for an open palm. A new or unknown shape pauses the direction command immediately. A held fist or V sends a gripper event once.')
+para('Gesture mode checks which fingers are extended and uses the index direction in the displayed image. The command filter requires five matching frames, or two for an open palm. A new or unknown shape pauses the direction command immediately. A held fist or V sends a gripper event once.')
 para('Arm mode uses both shoulders to set scale and the median of 12 valid right-wrist positions as neutral. It maps wrist displacement into the plane and blends each new target with the previous one. The simulated arm solves inverse kinematics for its own joints; it does not copy human joint angles.')
 table(['Control or test setting','Used in this build'],[
  ['Workspace and start','x = 0.35–0.60 m; y = −0.16 to +0.16 m; z = 0.40 m. Home is (0.475, 0, 0.40) m.'],
