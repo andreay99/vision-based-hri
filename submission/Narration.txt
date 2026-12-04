@@ -1,0 +1,17 @@
+Vision-Based Human-Robot Interaction
+Can we guide a robot arm using just a laptop camera? Our project compares two ways to do that. One uses hand signs. The other follows wrist movement. Both control the same simulated Franka Panda and use the same six target positions.
+
+Mode 1 | Seven hand gestures
+Andrea’s recognizer reads the shape of the hand across several frames. Point left, right, up, or down to move the arm across the plane. Show an open palm to hold it in place. A fist closes the gripper, and a V sign opens it. In this replay the arm reaches target six before closing and reopening the gripper.
+
+Anthony | Live webcam prototype
+This is Anthony’s original live webcam footage from the earlier prototype. The camera follows his arm as he moves it, and the simulated robot responds. This clip shows what live tracking looks like. The next clip shows how wrist control works on the shared Panda in our final build.
+
+Mode 2 | Wrist control on the shared Panda
+In motion mode, first hold a neutral pose so the system can calibrate. The camera tracks the wrist relative to the shoulder, and the Panda follows across a flat work area. In the live app, hold E to move. When tracking drops out, the arm holds. Once tracking returns, release E and press it again to resume.
+
+Results | Same robot, same six targets
+To compare the controls fairly, we tested the same six targets twice per mode on the same robot. All twenty four scripted reaches and all fifty one automated tests passed. The recognizer got twenty seven of thirty five command photos right. It also mistook two of five extra ring shaped signs for fists.
+
+What the evidence shows
+These results show that camera input can control the simulated arm in both modes. The Panda footage here uses recorded inputs. The next step is to run both modes live on the team laptop and compare how easily volunteers reach targets with each mode.
