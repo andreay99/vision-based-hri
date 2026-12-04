@@ -1,0 +1,5 @@
+# Alternative MediaPipe Tasks build with an Intel macOS wheel. See README before use.
+numpy==1.26.4
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86
+pygame==2.6.1
