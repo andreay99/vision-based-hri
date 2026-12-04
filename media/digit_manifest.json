@@ -1,0 +1,360 @@
+[
+  {
+    "label": "UP",
+    "index": 0,
+    "relative": "digits/example_1.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Examples/example_1.JPG",
+    "rotation": 0,
+    "sha256": "9d73341ea13dc96faa474facf6d8c86bbc9d1f67ef3f1a7cf689e75cc68e2c7e"
+  },
+  {
+    "label": "V",
+    "index": 0,
+    "relative": "digits/example_2.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Examples/example_2.JPG",
+    "rotation": 0,
+    "sha256": "d455376732a30ea2d83582403c79b38bc16ecffe8578bd2dd33657672f4897ac"
+  },
+  {
+    "label": "PALM",
+    "index": 0,
+    "relative": "digits/example_5.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Examples/example_5.JPG",
+    "rotation": 0,
+    "sha256": "8246109ff927782cdfc58f5e594a01b02a669f5ae58e18e92f15095755aa41c1"
+  },
+  {
+    "label": "FIST",
+    "index": 0,
+    "relative": "digits/demo_fist.png",
+    "rotation": 0,
+    "sha256": "988852817d3ce95336c117d823f6ca3ffdc8de7fbeeba9bc6de41191e85c9a99",
+    "upstream": "https://www.kaggle.com/datasets/drgfreeman/rockpaperscissors",
+    "archive_member": "rock/EcChvTuoNsCzjFUQ.png"
+  },
+  {
+    "label": "OTHER",
+    "index": 1,
+    "relative": "digits/final_OTHER1.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/0/IMG_1189.JPG",
+    "rotation": 0,
+    "sha256": "f54fc723f59e5e7330ea00eea8367c214ee9d48a0aee1c994686e58c556170fa"
+  },
+  {
+    "label": "OTHER",
+    "index": 2,
+    "relative": "digits/final_OTHER2.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/0/IMG_4966.JPG",
+    "rotation": 0,
+    "sha256": "876ab15b624ba36dfc03aeaecffc750ed2aa0716fd90814eeb5f81f8103570a6"
+  },
+  {
+    "label": "OTHER",
+    "index": 3,
+    "relative": "digits/final_OTHER3.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/0/IMG_5308.JPG",
+    "rotation": 0,
+    "sha256": "6574c47c03bb5cf7ad6b1d6573486d1cb9b4f1527e2417297419be7d3b8ce3ad"
+  },
+  {
+    "label": "OTHER",
+    "index": 4,
+    "relative": "digits/final_OTHER4.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/0/IMG_5625.JPG",
+    "rotation": 0,
+    "sha256": "0c41970ab83c34a429da014975859c0c2f617f708315c55a8824a5ca0d9eb8e9"
+  },
+  {
+    "label": "OTHER",
+    "index": 5,
+    "relative": "digits/final_OTHER5.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/0/IMG_4916.JPG",
+    "rotation": 0,
+    "sha256": "fca00d3288c9e514f1212fe04c3296f28464e9a3eabe14e9c87d4780a5373201"
+  },
+  {
+    "label": "UP",
+    "index": 1,
+    "relative": "digits/final_UP1.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_4716.JPG",
+    "rotation": 0,
+    "sha256": "cb5418826837a0d95bd61c2da80f854c56c25a61d10cc2ae0cde5fbd19e13384"
+  },
+  {
+    "label": "UP",
+    "index": 2,
+    "relative": "digits/final_UP2.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_5757.JPG",
+    "rotation": 0,
+    "sha256": "b1e4a3b0b4c1fc47332b167c33063505700608d1ed31ed5579a648bc5f58af18"
+  },
+  {
+    "label": "UP",
+    "index": 3,
+    "relative": "digits/final_UP3.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_5498.JPG",
+    "rotation": 0,
+    "sha256": "a7abfeeed34388f2af14805f3f9c1d63cec2440a943e45b0856667cddbbf487c"
+  },
+  {
+    "label": "UP",
+    "index": 4,
+    "relative": "digits/final_UP4.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_1302.JPG",
+    "rotation": 0,
+    "sha256": "898a4c3cfd9de002b6d84be7c0fdee160bd8c3a0ebd3ecf852b267531a28813b"
+  },
+  {
+    "label": "UP",
+    "index": 5,
+    "relative": "digits/final_UP5.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_5908.JPG",
+    "rotation": 0,
+    "sha256": "7002d234895a8b81d2da94b7bd214081faf6b45101ff7f7fd7a3bcf8c6deaa4e"
+  },
+  {
+    "label": "LEFT",
+    "index": 1,
+    "relative": "digits/final_LEFT1.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_5381.JPG",
+    "rotation": 90,
+    "sha256": "c80115fdba900724c7682e0af5d8199226be81f5d8ddc26529dd57c020eb7e52"
+  },
+  {
+    "label": "LEFT",
+    "index": 2,
+    "relative": "digits/final_LEFT2.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_4277.JPG",
+    "rotation": 90,
+    "sha256": "a3166a3d3528f0bdf4c2b3384ffb85b7df0a37810466d1d9294a58d65978b18d"
+  },
+  {
+    "label": "LEFT",
+    "index": 3,
+    "relative": "digits/final_LEFT3.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_4329.JPG",
+    "rotation": 90,
+    "sha256": "5f0ce7a9aba5ab65ec959742e558d2c2e68008d7f8caf7cc2cf7edb84512e3c1"
+  },
+  {
+    "label": "LEFT",
+    "index": 4,
+    "relative": "digits/final_LEFT4.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_4635.JPG",
+    "rotation": 90,
+    "sha256": "4844756e0122761c9529458c9c45ba06910e48276657c4bb043801316a16e94c"
+  },
+  {
+    "label": "LEFT",
+    "index": 5,
+    "relative": "digits/final_LEFT5.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_4777.JPG",
+    "rotation": 90,
+    "sha256": "34f50180d60f6bb8836559252c27e4e1099acc7bf3a7ed0770cd1a6143686d83"
+  },
+  {
+    "label": "RIGHT",
+    "index": 1,
+    "relative": "digits/final_RIGHT1.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_4766.JPG",
+    "rotation": -90,
+    "sha256": "fd2fe1366f82d2c5aa7d1dbbc87fd88be45560d05a3cebcbfc0c7a5f684665ef"
+  },
+  {
+    "label": "RIGHT",
+    "index": 2,
+    "relative": "digits/final_RIGHT2.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_1323.JPG",
+    "rotation": -90,
+    "sha256": "555fb7ed09cdc61a1a8365107c42fe607e08bce3d8b580e1e6816049f677b96f"
+  },
+  {
+    "label": "RIGHT",
+    "index": 3,
+    "relative": "digits/final_RIGHT3.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_5298.JPG",
+    "rotation": -90,
+    "sha256": "b82c8c8eacdc3be7dba5a23edda6aeb13ea10397dda2c3c4a581282645b0cac4"
+  },
+  {
+    "label": "RIGHT",
+    "index": 4,
+    "relative": "digits/final_RIGHT4.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_4392.JPG",
+    "rotation": -90,
+    "sha256": "56084adf0798dae66d5270b9c1d76ea7cf22ff4697e89bea2c84caaa18870e0f"
+  },
+  {
+    "label": "RIGHT",
+    "index": 5,
+    "relative": "digits/final_RIGHT5.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_5214.JPG",
+    "rotation": -90,
+    "sha256": "cf98de502eb4b9dd039940a8fbf55079626051be4f473d52e083a5de5c140c92"
+  },
+  {
+    "label": "DOWN",
+    "index": 1,
+    "relative": "digits/final_DOWN1.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_5153.JPG",
+    "rotation": 180,
+    "sha256": "d98f3355f5a45897031702b76f1b3c58928c1cce1bca38af6fa27b2220315d10"
+  },
+  {
+    "label": "DOWN",
+    "index": 2,
+    "relative": "digits/final_DOWN2.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_4827.JPG",
+    "rotation": 180,
+    "sha256": "5888ca812209a86c29ae6ec1ab52731306ea3b6b2e21d1e7c82c9aea49f3c7cf"
+  },
+  {
+    "label": "DOWN",
+    "index": 3,
+    "relative": "digits/final_DOWN3.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_5204.JPG",
+    "rotation": 180,
+    "sha256": "0ed3b0b0dc5bdee0947670b8cc1d8b88d6522e4d6c7b71c4dba53de886a03384"
+  },
+  {
+    "label": "DOWN",
+    "index": 4,
+    "relative": "digits/final_DOWN4.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_1291.JPG",
+    "rotation": 180,
+    "sha256": "2c0e8a89fd693c69aa488229f4fe9433cebdd3504bcf8e66b8ca4a7e91602d41"
+  },
+  {
+    "label": "DOWN",
+    "index": 5,
+    "relative": "digits/final_DOWN5.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/1/IMG_4685.JPG",
+    "rotation": 180,
+    "sha256": "d37547154528c3d07361038f39c8bcddc8f5ed3134aea85057bee39866b6f8b3"
+  },
+  {
+    "label": "V",
+    "index": 1,
+    "relative": "digits/final_V1.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/2/IMG_4361.JPG",
+    "rotation": 0,
+    "sha256": "b82963c87eebfa3c54a8a0c137235334e049dff73e4723b7029b2eb803d1f98e"
+  },
+  {
+    "label": "V",
+    "index": 2,
+    "relative": "digits/final_V2.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/2/IMG_4626.JPG",
+    "rotation": 0,
+    "sha256": "4664ae259bbd84be8aba23947a35cd199b7e0d528a03a3e609991b5205747dd5"
+  },
+  {
+    "label": "V",
+    "index": 3,
+    "relative": "digits/final_V3.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/2/IMG_5330.JPG",
+    "rotation": 0,
+    "sha256": "148ba80f12232821684285834d25cc7722c0bab8f6d0df1ed24ae0f44dab03a1"
+  },
+  {
+    "label": "V",
+    "index": 4,
+    "relative": "digits/final_V4.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/2/IMG_4350.JPG",
+    "rotation": 0,
+    "sha256": "aba0dc97d44dfddf9fa7e1ac7e0fe9f4f3e84ba49bd1cceea076f80ecb20a28e"
+  },
+  {
+    "label": "V",
+    "index": 5,
+    "relative": "digits/final_V5.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/2/IMG_4676.JPG",
+    "rotation": 0,
+    "sha256": "ae40a664c90bec9fcc8b1a2dffb8e365cbcd5877763c4ab2dd7b6b2e5cd77f6b"
+  },
+  {
+    "label": "PALM",
+    "index": 1,
+    "relative": "digits/final_PALM1.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/5/IMG_5451.JPG",
+    "rotation": 0,
+    "sha256": "a66f1b4e256985898327021007b82609e74150ec3f4e581488dd07d03e07a950"
+  },
+  {
+    "label": "PALM",
+    "index": 2,
+    "relative": "digits/final_PALM2.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/5/IMG_5660.JPG",
+    "rotation": 0,
+    "sha256": "c6cc95db541e14c3f701d9dd2f4d286753ead6cd02249fb82883302a24605c8d"
+  },
+  {
+    "label": "PALM",
+    "index": 3,
+    "relative": "digits/final_PALM3.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/5/IMG_4418.JPG",
+    "rotation": 0,
+    "sha256": "7f3d2b358bc6f7c2827544c8fad41099f08b845248937b0c99288118a5ba68cb"
+  },
+  {
+    "label": "PALM",
+    "index": 4,
+    "relative": "digits/final_PALM4.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/5/IMG_5996.JPG",
+    "rotation": 0,
+    "sha256": "2119e595b6f414aab0ce48d4ff44ef5fbecc5e8c2393263cc5c71936986ceb42"
+  },
+  {
+    "label": "PALM",
+    "index": 5,
+    "relative": "digits/final_PALM5.jpg",
+    "upstream": "https://raw.githubusercontent.com/ardamavi/Sign-Language-Digits-Dataset/4b09433ef9d5c60602e8805bb54b8aa2428527f8/Dataset/5/IMG_5427.JPG",
+    "rotation": 0,
+    "sha256": "062e15bac2d22bdf45124f55ca97e873798908ad8628bd9f7f199ac75f1ca9bb"
+  },
+  {
+    "label": "FIST",
+    "index": 1,
+    "relative": "digits/final_fist1.png",
+    "rotation": 0,
+    "sha256": "d30f8a1242f2e15f2bebb8607312a071a951c63f3b534dfe0d42ab56f34f98d7",
+    "upstream": "https://www.kaggle.com/datasets/drgfreeman/rockpaperscissors",
+    "archive_member": "rock/1MOm36DHK0R8OfIC.png"
+  },
+  {
+    "label": "FIST",
+    "index": 2,
+    "relative": "digits/final_fist2.png",
+    "rotation": 0,
+    "sha256": "af0da2e2d998a171c3b39c3d3473dd356297827d2a5fb2d22bc237a6572cd2b3",
+    "upstream": "https://www.kaggle.com/datasets/drgfreeman/rockpaperscissors",
+    "archive_member": "rock/hOgtdOKps4GHrC05.png"
+  },
+  {
+    "label": "FIST",
+    "index": 3,
+    "relative": "digits/final_fist3.png",
+    "rotation": 0,
+    "sha256": "fde4b714682b2b7c52e7e866c336f2a1c8ef8bdb3e1fbb4f19064f53be6aeef3",
+    "upstream": "https://www.kaggle.com/datasets/drgfreeman/rockpaperscissors",
+    "archive_member": "rock/ktvHAgLHY7YAY1Af.png"
+  },
+  {
+    "label": "FIST",
+    "index": 4,
+    "relative": "digits/final_fist4.png",
+    "rotation": 0,
+    "sha256": "9196858b43238d7cd787998d5d34c4e2b8b7be85fb948294598e8a5632572c15",
+    "upstream": "https://www.kaggle.com/datasets/drgfreeman/rockpaperscissors",
+    "archive_member": "rock/ON7ALRXFwvKHbBPL.png"
+  },
+  {
+    "label": "FIST",
+    "index": 5,
+    "relative": "digits/final_fist5.png",
+    "rotation": 0,
+    "sha256": "57b8de0d5ea4193bc9dd5f67b21dfac752f4eb49d9cede0136efabbc4847f929",
+    "upstream": "https://www.kaggle.com/datasets/drgfreeman/rockpaperscissors",
+    "archive_member": "rock/OYgsl2meK8nj0c8l.png"
+  }
+]
