@@ -1,17 +1,19 @@
-Vision-Based Human-Robot Interaction
-Can we guide a robot arm using just a laptop camera? Our project compares two ways to do that. One uses hand signs. The other follows wrist movement. Both control the same simulated Franka Panda and use the same six target positions.
+Demo script
 
-Mode 1 | Seven hand gestures
-Andrea’s recognizer reads the shape of the hand across several frames. Point left, right, up, or down to move the arm across the plane. Show an open palm to hold it in place. A fist closes the gripper, and a V sign opens it. In this replay the arm reaches target six before closing and reopening the gripper.
+0:00–0:16 — Introduction
+Can we control a robot arm with just a laptop camera? We built two ways to do it: one with hand signs and one with wrist movement. Both use the same simulated Franka Panda and the same six targets.
 
-Anthony | Live webcam prototype
-This is Anthony’s original live webcam footage from the earlier prototype. The camera follows his arm as he moves it, and the simulated robot responds. This clip shows what live tracking looks like. The next clip shows how wrist control works on the shared Panda in our final build.
+0:16–0:40 — Gesture control
+The recognizer checks the hand sign across several frames before sending a command. Point left, right, up, or down to move. An open palm holds the arm in place, a fist closes the gripper, and a V sign opens it. Here, the arm reaches target six, then closes and reopens the gripper.
 
-Mode 2 | Wrist control on the shared Panda
-In motion mode, first hold a neutral pose so the system can calibrate. The camera tracks the wrist relative to the shoulder, and the Panda follows across a flat work area. In the live app, hold E to move. When tracking drops out, the arm holds. Once tracking returns, release E and press it again to resume.
+0:40–0:56 — Anthony’s live prototype
+This is Anthony’s earlier prototype running with a live webcam. As he moves his arm, the simulated robot responds. The next clip shows wrist control on the Panda we use in the final build.
 
-Results | Same robot, same six targets
-To compare the controls fairly, we tested the same six targets twice per mode on the same robot. All twenty four scripted reaches and all fifty one automated tests passed. The recognizer got twenty seven of thirty five command photos right. It also mistook two of five extra ring shaped signs for fists.
+0:56–1:21 — Wrist control on the Panda
+First, hold still so the system can learn your starting position. Then it tracks your wrist relative to your shoulder. In the live app, hold E to move. If tracking drops out, the arm holds its position. When tracking returns, release E and press it again to keep going.
 
-What the evidence shows
-These results show that camera input can control the simulated arm in both modes. The Panda footage here uses recorded inputs. The next step is to run both modes live on the team laptop and compare how easily volunteers reach targets with each mode.
+1:21–1:45 — Results
+We tested each of the six targets twice in both modes. The arm completed all 24 scripted reaches, and all 51 automated tests passed. The recognizer got 27 out of 35 gesture photos right. It also mistook two of five extra ring-shaped signs for fists.
+
+1:45–2:01 — Closing
+The recorded Panda runs show that both controls work in simulation. The next step is to try both modes live on the same setup and see which one people find easier to use.

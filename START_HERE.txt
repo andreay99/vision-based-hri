@@ -1,0 +1,3 @@
+Watch submission/Team1_Final_Demo.mp4 (2 min 1 sec) and follow the narration in submission/Narration.txt. The earlier webcam prototype is available in submission/Anthony-RobotArm-Demo.mp4.
+
+See docs/Team1_Report_and_Run_Guide.pdf for the report and README.md for setup and testing instructions. The final Panda demo uses recorded inputs, and the benchmark uses scripted trials.
