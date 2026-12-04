@@ -1,0 +1,37 @@
+pybullet build time: Jan 29 2025 23:17:20
+test_grip_physics (test_project.Integration.test_grip_physics) ... ok
+test_model_integrity (test_project.Integration.test_model_integrity) ... ok
+test_real_photo_through_tracker_to_motion (test_project.Integration.test_real_photo_through_tracker_to_motion) ... INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1796351052.721459     157 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796351052.734333     157 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796351052.876902     156 landmark_projection_calculator.cc:78] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+ok
+test_simulator_rejects_unreachable (test_project.Integration.test_simulator_rejects_unreachable) ... ok
+test_diagonal_rate_and_workspace (test_project.Interlocks.test_diagonal_rate_and_workspace) ... ok
+test_estop_persists (test_project.Interlocks.test_estop_persists) ... ok
+test_four_directions (test_project.Interlocks.test_four_directions) ... ok
+test_held_start_needs_release (test_project.Interlocks.test_held_start_needs_release) ... ok
+test_hold_on_ambiguous (test_project.Interlocks.test_hold_on_ambiguous) ... ok
+test_jitter_does_not_retrigger_gripper (test_project.Interlocks.test_jitter_does_not_retrigger_gripper) ... ok
+test_missing_or_future (test_project.Interlocks.test_missing_or_future) ... ok
+test_mode_change_has_interlock (test_project.Interlocks.test_mode_change_has_interlock) ... ok
+test_no_inertia_from_old_gesture (test_project.Interlocks.test_no_inertia_from_old_gesture) ... ok
+test_nonfinite_motion (test_project.Interlocks.test_nonfinite_motion) ... ok
+test_open_close_and_edge (test_project.Interlocks.test_open_close_and_edge) ... ok
+test_stale_rearm (test_project.Interlocks.test_stale_rearm) ... ok
+test_calibration_restarts_on_loss (test_project.Signals.test_calibration_restarts_on_loss) ... ok
+test_calibration_scale_and_tracking (test_project.Signals.test_calibration_scale_and_tracking) ... ok
+test_counterbalancing (test_project.Signals.test_counterbalancing) ... ok
+test_no_user_data (test_project.Signals.test_no_user_data) ... ok
+test_study_includes_failures_and_missing (test_project.Signals.test_study_includes_failures_and_missing) ... ok
+test_target_requires_continuous_dwell (test_project.Signals.test_target_requires_continuous_dwell) ... ok
+test_timeout (test_project.Signals.test_timeout) ... ok
+test_zero_and_nonfinite (test_project.Signals.test_zero_and_nonfinite) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.746s
+
+OK
+verified hand_landmarker.task
+verified pose_landmarker_lite.task

@@ -1,0 +1,32 @@
+{
+  "input": "sequenced public photographs; directional photos rotated",
+  "frames": 174,
+  "valid_frames": 172,
+  "stable_counts": {
+    "UNKNOWN": 35,
+    "PALM": 49,
+    "RIGHT": 13,
+    "UP": 17,
+    "LEFT": 9,
+    "DOWN": 13,
+    "FIST": 19,
+    "V": 19
+  },
+  "tracking_loss_episodes": 2,
+  "median_ms": 11.163273500017112,
+  "p95_ms": 17.43162489995029,
+  "timing": "wall-clock RGB conversion, inference, interpretation, IK and motor-command submission; excludes decoding, physics stepping, rendering, encoding, exposure and display",
+  "xyz_span_mm": [
+    78.01124453544617,
+    102.05320500563175,
+    0.07030367851257324
+  ],
+  "aperture_range_mm": [
+    7.008913486245404e-05,
+    80.00006621836955
+  ],
+  "grip_events": 2,
+  "ik_rejections": 0,
+  "reach": "success",
+  "reach_time_s": 3.349999999999996
+}

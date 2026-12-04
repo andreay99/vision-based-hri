@@ -1,0 +1,50 @@
+{
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.2.6",
+      "mediapipe": "0.10.32",
+      "opencv-contrib-python": "4.12.0.88",
+      "pybullet": "3.2.7",
+      "pygame": "2.6.1"
+    }
+  },
+  "reaching": {
+    "kind": "scripted commands / position samples; no human or camera",
+    "trials": 24,
+    "success": 24,
+    "ik_rejections": 0,
+    "per_mode": {
+      "gesture": {
+        "n": 12,
+        "success": 12,
+        "median_seconds": 2.2,
+        "median_final_mm": 1.001255
+      },
+      "motion": {
+        "n": 12,
+        "success": 12,
+        "median_seconds": 1.533333,
+        "median_final_mm": 0.010454999999999999
+      }
+    }
+  },
+  "images": {
+    "labelled": 35,
+    "correct": 27,
+    "detected": 30,
+    "per_class": {
+      "LEFT": 4,
+      "RIGHT": 4,
+      "UP": 3,
+      "DOWN": 5,
+      "PALM": 5,
+      "FIST": 4,
+      "V": 2
+    },
+    "other_images": 5,
+    "other_accepted": 2,
+    "missing_counts_as_incorrect": true
+  }
+}

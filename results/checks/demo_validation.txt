@@ -1,0 +1,3 @@
+PASS gesture: 174 decoded frames; raw records agree with summary.
+PASS handclip: 156 decoded frames; raw records agree with summary.
+PASS motion: 260 decoded frames; raw records agree with summary.
