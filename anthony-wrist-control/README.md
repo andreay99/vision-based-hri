@@ -1,4 +1,4 @@
-﻿> **Note for the team:** this folder is Anthony's standalone wrist-control prototype, added on its own branch so it is on record. It is separate from the integrated build in `hri/` and does not change any of it. It has its own Panda setup (tool height 0.25 m, its own six targets, 0.30 m/s speed limit), so its results are **not** directly comparable with the integrated build. The final comparison should use the shared build in `hri/`. Run everything from inside this folder.
+> **Note for the team:** this folder is Anthony's standalone wrist-control prototype, added so it is on record. It is separate from the integrated build in `hri/` and does not change any of it. It has its own Panda setup (tool height 0.25 m, its own six targets, 0.30 m/s speed limit), so its results are **not** directly comparable with the integrated build. The final comparison should use the shared build in `hri/`. Run everything from inside this folder.
 # Arm motion control (Vision Based Human Robot Interaction)
 
 Your right wrist, seen by a webcam, moves the tool of a simulated Franka Panda
