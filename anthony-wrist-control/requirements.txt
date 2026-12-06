@@ -1,0 +1,5 @@
+# Tested with Python 3.12.10 on Windows 11. See README.md for install order.
+mediapipe==1.2.3
+numpy==2.5.5
+opencv-contrib-python==5.1.0.95
+pybullet==3.2.7
