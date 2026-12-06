@@ -83,6 +83,11 @@ FINGERS = (INDEX_FINGER, MIDDLE_FINGER, *RING_AND_PINKY)
 # Ratios between the two thresholds count as neither, which gives UNKNOWN.
 EXTENDED_RATIO = 1.2
 CURLED_RATIO = 1.0
+# Pointing uses looser limits. Measured live, a downward point made the index
+# read 1.18 to 1.20 and, with the back of the hand to the camera, the curled
+# middle finger read 1.00 to 1.02, so the stricter limits rejected it.
+POINT_EXTENDED_RATIO = 1.12
+POINT_CURLED_RATIO = 1.08
 # A point must be this many times more horizontal than vertical, or the other
 # way round, so diagonal points (between about 34 and 56 degrees) are UNKNOWN.
 DIRECTION_DOMINANCE = 1.5
@@ -126,8 +131,9 @@ def classify_gesture(world: np.ndarray, image_xy: np.ndarray, mirrored: bool = T
     mirrored: True if the frame was flipped into a selfie view. Left and right
         are always from the user's point of view.
     """
-    extended = [_finger_ratio(world, finger) > EXTENDED_RATIO for finger in FINGERS]
-    curled = [_finger_ratio(world, finger) < CURLED_RATIO for finger in FINGERS]
+    ratios = [_finger_ratio(world, finger) for finger in FINGERS]
+    extended = [r > EXTENDED_RATIO for r in ratios]
+    curled = [r < CURLED_RATIO for r in ratios]
 
     if all(extended):
         return OPEN_HAND
@@ -135,7 +141,7 @@ def classify_gesture(world: np.ndarray, image_xy: np.ndarray, mirrored: bool = T
         return FIST
     if extended[:2] == [True, True] and all(curled[2:]):
         return V_SIGN
-    if extended[0] and all(curled[1:]):
+    if ratios[0] > POINT_EXTENDED_RATIO and all(r < POINT_CURLED_RATIO for r in ratios[1:]):
         return _pointing_direction(image_xy, mirrored)
     return UNKNOWN
 

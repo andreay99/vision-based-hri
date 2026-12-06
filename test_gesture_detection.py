@@ -27,12 +27,18 @@ from gesture_detection import (
 FINGERS = {"index": (6, 8), "middle": (10, 12), "ring": (14, 16), "pinky": (18, 20)}
 
 
-def make_world(extended=(), half_bent=()):
-    """Build a hand at the origin. Listed fingers are straight or half bent; the rest are curled."""
+def make_world(extended=(), half_bent=(), ratios=None):
+    """Build a hand at the origin. Listed fingers are straight or half bent; the rest are curled.
+
+    ratios sets exact (wrist-to-tip / wrist-to-PIP) values for named fingers.
+    """
+    ratios = ratios or {}
     world = np.zeros((21, 3))
     for name, (pip, tip) in FINGERS.items():
         world[pip] = (0, 0.13, 0)
-        if name in extended:
+        if name in ratios:
+            ratio = ratios[name]
+        elif name in extended:
             ratio = 1.35
         elif name in half_bent:
             ratio = 1.1
@@ -77,6 +83,14 @@ def test_point_up_and_down_in_either_frame():
     for mirrored in (True, False):
         assert classify_gesture(POINTING, make_image(0, -100), mirrored) == POINT_UP
         assert classify_gesture(POINTING, make_image(0, 100), mirrored) == POINT_DOWN
+
+
+def test_point_down_as_measured_live():
+    # Values from live frames that the earlier limits rejected.
+    slightly_bent_index = make_world(ratios={"index": 1.18, "middle": 0.72, "ring": 0.74, "pinky": 0.70})
+    loose_curl = make_world(ratios={"index": 1.45, "middle": 1.02, "ring": 0.98, "pinky": 0.92})
+    assert classify_gesture(slightly_bent_index, make_image(18, 310)) == POINT_DOWN
+    assert classify_gesture(loose_curl, make_image(14, 274)) == POINT_DOWN
 
 
 def test_diagonal_or_at_camera_point_is_unknown():
