@@ -1,0 +1,27 @@
+{
+  "input": "public recorded hand video; resized, no audio",
+  "frames": 156,
+  "valid_frames": 137,
+  "stable_counts": {
+    "UNKNOWN": 30,
+    "FIST": 24,
+    "UP": 102
+  },
+  "tracking_loss_episodes": 1,
+  "median_ms": 12.04351050000696,
+  "p95_ms": 24.688235999946073,
+  "timing": "wall-clock RGB conversion, inference, interpretation, IK and motor-command submission; excludes decoding, physics stepping, rendering, encoding, exposure and display",
+  "xyz_span_mm": [
+    0.029206275939941406,
+    160.01045090524713,
+    0.0017881393432617188
+  ],
+  "aperture_range_mm": [
+    5.362391018252202e-05,
+    80.00000008271648
+  ],
+  "grip_events": 1,
+  "ik_rejections": 0,
+  "reach": "free motion, no target",
+  "reach_time_s": null
+}

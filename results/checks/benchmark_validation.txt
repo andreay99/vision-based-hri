@@ -1,0 +1,1 @@
+PASS: recomputed 24 dwell/time/error outcomes and reference limits; checked 40 photo rows and every confusion-matrix cell.

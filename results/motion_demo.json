@@ -1,0 +1,26 @@
+{
+  "input": "public exercise recording; cropped 13-second excerpt",
+  "frames": 260,
+  "valid_frames": 242,
+  "stable_counts": {
+    "UNKNOWN": 18,
+    "MOTION": 242
+  },
+  "tracking_loss_episodes": 2,
+  "median_ms": 15.692783500014684,
+  "p95_ms": 20.46840014995155,
+  "timing": "wall-clock RGB conversion, inference, interpretation, IK and motor-command submission; excludes decoding, physics stepping, rendering, encoding, exposure and display",
+  "xyz_span_mm": [
+    121.0220456123352,
+    162.0414056815207,
+    0.05346536636352539
+  ],
+  "aperture_range_mm": [
+    79.99979601761261,
+    80.0001448022328
+  ],
+  "grip_events": 0,
+  "ik_rejections": 0,
+  "reach": "free motion, no target",
+  "reach_time_s": null
+}
